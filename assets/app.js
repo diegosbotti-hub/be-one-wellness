@@ -1,0 +1,5 @@
+const PHONE='393476262757';
+function whatsapp(message){return `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`}
+document.querySelectorAll('[data-whatsapp]').forEach(a=>a.href=whatsapp(a.dataset.whatsapp||'Ciao Diegos, ho visto BE ONE wellness e vorrei maggiori informazioni.'));
+const toggle=document.querySelector('[data-menu-toggle]');const nav=document.querySelector('[data-nav]');if(toggle&&nav){toggle.addEventListener('click',()=>{let on=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',on?'true':'false');});}
+const form=document.querySelector('#priv-form');if(form){form.addEventListener('submit',e=>{e.preventDefault();const name=form.elements.nome.value.trim(),numero=form.elements.telefono.value.trim();if(!name||!numero||!form.elements.privacy.checked){form.reportValidity();return;}const text=`Ciao Diegos, mi chiamo ${name}. Il mio numero WhatsApp è ${numero}. Vorrei ricevere il codice invito per registrarmi come Cliente Privilegiato Herbalife e conoscere i vantaggi. Grazie.`;window.open(whatsapp(text),'_blank','noopener,noreferrer');});}
