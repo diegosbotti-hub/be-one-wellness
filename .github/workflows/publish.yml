@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -30,6 +31,19 @@ jobs:
         with:
           path: .
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Attendi il pacchetto di pubblicazione
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in {1..12}; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '.artifacts | length' | grep -qx 1; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Il pacchetto $ARTIFACT_NAME non è visibile nell’API di GitHub Actions."
+          exit 1
       - name: Pubblica su GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
