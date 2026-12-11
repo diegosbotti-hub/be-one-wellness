@@ -108,10 +108,23 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
 #risultati .coppia-foto {display:flex;align-items:center;gap:4px;width:min(100%,calc(var(--altezza-foto) * var(--larghezza-coppia) + 4px));}
 #risultati .area-foto {display:block;min-width:0;flex:var(--proporzione) 1 0;aspect-ratio:var(--proporzione);background-image:var(--foto-originale);background-repeat:no-repeat;}
 #valutazione.valutazione-compatta {padding:clamp(23px,3vw,39px) 0;scroll-margin-top:100px;}
-#valutazione .valutazione-opzioni {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;}
-#valutazione .valutazione-opzioni h2 {font-size:clamp(24px,3vw,34px);}
-#valutazione .valutazione-opzioni .hero-actions {margin:0;}
-#valutazione .fine {margin-top:.65rem;}
+#valutazione .valutazione-pannello {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 30px;align-items:center;padding:clamp(22px,3.8vw,48px);border-radius:24px;background:#19382c;color:#fffaf0;}
+#valutazione .valutazione-pannello h2 {font-size:clamp(29px,3vw,42px);line-height:1.13;color:#fffaf0;margin:0;}
+#valutazione .valutazione-invito {margin:9px 0 0;color:#e3eee6;font-size:16px;line-height:1.45;max-width:39ch;}
+#valutazione .valutazione-pannello .hero-actions {display:flex;justify-content:flex-end;gap:10px;margin:0;}
+#valutazione .valutazione-pannello .btn {padding:11px 16px;font-size:14px;text-align:center;box-shadow:none;background:transparent;color:#fffaf0;border:1px solid #9dbfb0;}
+#valutazione .valutazione-pannello .btn:hover {background:#294f3f;}
+#valutazione .valutazione-pannello .valutazione-whatsapp {background:#dcf4b0;color:#142f26;border-color:#dcf4b0;}
+#valutazione .valutazione-pannello .valutazione-whatsapp:hover {background:#eefbd8;}
+#valutazione .valutazione-pannello .btn:focus-visible {outline:3px solid #fffaf0;outline-offset:3px;}
+#valutazione .valutazione-pannello .fine {grid-column:1/-1;margin:0;padding-top:13px;border-top:1px solid #507361;color:#d9e7de;}
+@media (max-width:900px) {
+  #valutazione .valutazione-pannello {grid-template-columns:minmax(0,1fr);}
+  #valutazione .valutazione-pannello .hero-actions {justify-content:flex-start;}
+}
+@media (max-width:475px) {
+  #valutazione .valutazione-pannello .hero-actions .btn {width:100%;}
+}
 @media (max-width:540px) {
   #risultati .gallery-head {align-items:start;gap:.5rem;}
   #risultati .controls button {width:2.75rem;height:2.75rem;}
@@ -342,11 +355,17 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
 </section>
 <section class="section valutazione-compatta" id="valutazione" aria-labelledby="titolo-opzioni-valutazione">
   <div class="container">
-    <div class="valutazione-opzioni">
-      <h2 id="titolo-opzioni-valutazione">Come preferisci iniziare?</h2>
-      <div class="hero-actions"><a class="btn" href="https://scan.hgoweb.com/u/dd1f6378-f0e7-47b3-953e-0a661348180d/formulario-de-registro" rel="noopener noreferrer" target="_blank">Fai la valutazione online ↗</a><a class="btn btn-outline" data-whatsapp="Ciao Diegos, vorrei prenotare la valutazione corporea gratuita a Parma. Possiamo concordare un appuntamento?" href="#">Valutazione a Parma</a></div>
+    <div class="valutazione-pannello">
+      <div>
+        <h2 id="titolo-opzioni-valutazione">Come preferisci iniziare?</h2>
+        <p class="valutazione-invito">Hai una domanda o vuoi capire da dove partire? Scrivimi direttamente.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn valutazione-whatsapp" href="https://wa.me/message/TDXECLB6RL7WP1">Scrivimi su WhatsApp</a>
+        <a class="btn" href="https://scan.hgoweb.com/u/dd1f6378-f0e7-47b3-953e-0a661348180d/formulario-de-registro" rel="noopener noreferrer" target="_blank">Fai la valutazione online ↗</a><a class="btn btn-outline" data-whatsapp="Ciao Diegos, vorrei prenotare la valutazione corporea gratuita a Parma. Possiamo concordare un appuntamento?" href="#">Valutazione a Parma</a>
+      </div>
+      <p class="fine">La valutazione fornisce stime indicative e non è un esame diagnostico. La disponibilità degli strumenti e la sede vengono concordate all'appuntamento.</p>
     </div>
-    <p class="fine">La valutazione fornisce stime indicative e non è un esame diagnostico. La disponibilità degli strumenti e la sede vengono concordate all'appuntamento.</p>
   </div>
 </section>
 <section class="section section-tinted"><div class="container"><div class="section-head"><div class="eyebrow">Come iniziare</div><h2>Tre passaggi. <span>Tutto semplice.</span></h2><p class="lede">Raccontaci il tuo obiettivo. Ti aiutiamo a scegliere da dove partire e fissiamo insieme il primo incontro.</p></div><div class="steps"><article class="step"><div class="digit">01</div><h3>Indica cosa ti interessa</h3><p>Scegli se partire dalla valutazione corporea, dai programmi o dalla convenienza.</p></article><article class="step"><div class="digit">02</div><h3>Apri la chat WhatsApp</h3><p>Il pulsante prepara un messaggio. Lo invii soltanto quando decidi tu.</p></article><article class="step"><div class="digit">03</div><h3>Concordiamo il primo passo</h3><p>Ti rispondo per definire disponibilità, luogo e appuntamento.</p></article></div><div class="cta-center"><a class="btn" data-whatsapp="Ciao Diegos, ho visitato BE ONE wellness e vorrei richiedere la mia valutazione corporea gratuita." href="#">Richiedi la tua valutazione gratuita ↗</a></div></div></section>
