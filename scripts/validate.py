@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
@@ -15,6 +16,10 @@ class H(HTMLParser):
    if v and not u.scheme and not v.startswith(('#','//')):
     self.refs.append(u.path)
 for html in root.rglob('*.html'):
+ # Search Console verification files contain a token instead of an HTML document.
+ if html.parent == root and re.fullmatch(r'google[0-9a-f]+\.html', html.name):
+  assert html.read_bytes() == f'google-site-verification: {html.name}'.encode('ascii'), html
+  continue
  parser=H();parser.feed(html.read_text(encoding='utf-8'))
  assert parser.titles==1 and parser.h1==1 and parser.descriptions==1,html
  for ref in parser.refs:
