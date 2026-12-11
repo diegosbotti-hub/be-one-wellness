@@ -13,45 +13,67 @@
   .cp-page .cp-cta:hover {background:#164630}
   .cp-page .cp-cta:focus-visible {outline:3px solid #347850;outline-offset:4px}
   .cp-cta svg {flex:none}
-  .cp-photo {height:clamp(240px,27vw,350px);margin:0;border-radius:17px;overflow:hidden;background:#efebea;display:grid;place-items:center}
-  .cp-photo img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}
+  .cp-photo {height:clamp(230px,28vw,360px);margin:0;display:grid;place-items:center}
+  .cp-photo img {display:block;width:auto;max-width:100%;height:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 57% 56% at center,#000 56%,transparent 90%)}
   .cp-compare {margin-top:clamp(24px,3vw,34px)}
   .cp-compare h2,.cp-included h2 {font-size:clamp(1.55rem,2.7vw,2.1rem);letter-spacing:-.03em}
   .cp-compare > p {margin-top:7px}
-  .cp-cards,.cp-services {padding:0;list-style:none;display:grid}
-  .cp-cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 0}
-  .cp-card {display:flex;flex-direction:column;padding:12px;background:#fffdf7;border:1px solid var(--cp-stroke);border-top:3px solid #70a274;border-radius:10px}
   .cp-page h3 {font-size:1rem;font-weight:800;overflow-wrap:anywhere}
-  .cp-card > p {font-size:.87rem;line-height:1.4;margin-top:5px;margin-bottom:12px}
-  .cp-card dl {display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--cp-stroke);padding-top:9px;margin:auto 0 0}
-  .cp-card dt {font-size:.75rem;line-height:1.22;color:var(--cp-muted)}
-  .cp-card dd {margin:4px 0 0;font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .cp-card dl div:last-child {color:var(--cp-green)}
-  .cp-card dl div:last-child dt {color:inherit;font-weight:700}
-  .cp-card dl div:last-child dd {font-size:1.17rem}
+  .cp-cards,.cp-services {padding:0;list-style:none;display:grid}
+  .cp-cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0 0}
+  .cp-compare .programma-card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #dce5da;border-radius:17px;background:#fffdf8;}
+  .cp-compare .programma-card-intestazione {display:grid;align-content:center;min-height:91px;padding:13px 15px;background:#19382c;color:#fffaf0;}
+  .cp-compare .programma-card-intestazione p {font-size:13px;color:#dcf4b0;margin:0 0 3px;}
+  .cp-compare .programma-card-intestazione h3 {font-size:clamp(18px,1.65vw,24px);line-height:1.13;color:inherit;margin:0;}
+  .cp-compare .programma-foto {height:clamp(132px,15vw,184px);display:grid;grid-template-rows:minmax(0,1fr);place-items:center;overflow:hidden;background:#f2efee;}
+  .cp-compare .programma-foto img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;}
+  .cp-compare .programma-foto-gruppo > div {position:relative;width:min(100%,290px,clamp(237px,26.9vw,330px));aspect-ratio:467/260;overflow:hidden;}
+  .cp-compare .programma-foto-gruppo img {position:absolute;top:-32.7%;left:0;width:100%;height:auto;}
+  .cp-compare .programma-card-corpo {display:flex;flex-direction:column;flex:1;gap:12px;padding:14px;}
+  .cp-compare .programma-card-corpo p {margin:0;}
+  .cp-compare .programma-card-corpo > p:first-child {color:#4b6257;font-size:14px;min-height:3em;line-height:1.45;}
+  .cp-compare .programma-inclusi {flex:1;}
+  .cp-compare .programma-inclusi h4 {margin:0 0 4px;font-size:14px;color:#19382c;}
+  .cp-compare .programma-inclusi ul {margin:0;padding-left:17px;color:#3f594c;font-size:14px;line-height:1.42;}
+  .cp-compare .programma-porzione {background:#e8f1e2;border-radius:9px;padding:7px 10px;color:#19382c;font-size:14px;}
+  .cp-compare .programma-porzione strong {font-size:24px;}
+  .cp-compare .programma-prezzi {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;}
+  .cp-compare .programma-prezzi dt {font-size:12px;line-height:1.25;color:#4b6257;}
+  .cp-compare .programma-prezzi dd {font-size:17px;font-weight:700;margin:3px 0 0;}
+  .cp-compare .programma-prezzi div + div dd {color:#1b6041;}
+  .cp-compare .programma-risparmio {font-size:14px;font-weight:700;color:#1b6041;padding-top:8px;border-top:1px solid #dce5da;}
+  .cp-compare .programma-prezzi dt {font-size:13px;}
+  .cp-compare .programma-prezzi div + div dd {font-size:20px;}
+  .cp-compare .programma-risparmio {font-size:15px;}
+  .cp-compare .programma-card-intestazione {min-height:77px}
+  .cp-compare .programma-card-intestazione h3 {font-size:clamp(1.05rem,1.65vw,1.38rem)}
   .cp-compare .cp-note {font-size:.82rem;margin-top:12px;line-height:1.45}
-  .cp-included {margin-top:22px;padding:clamp(16px,2.4vw,26px);background:#e7eedf;border-radius:15px}
+  .cp-included {margin-top:26px;padding:clamp(15px,2.3vw,26px);background:#e7eedf;border-radius:15px}
   .cp-included > p {margin-top:7px}
-  .cp-services {grid-template-columns:repeat(5,minmax(0,1fr));margin:17px 0 0}
-  .cp-services li {padding:0 12px;border-left:1px solid #c0d0bf}
-  .cp-services li:first-child {padding-left:0;border-left:0}
-  .cp-services li::before {content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--cp-green);margin-bottom:9px}
-  .cp-services p {font-size:.88rem;line-height:1.4;margin-top:6px}
+  .cp-services {grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:17px 0 0}
+  .cp-services li {min-width:0;background:#fffdf7;border:1px solid var(--cp-stroke);border-radius:11px;overflow:hidden}
+  .cp-service-photo {aspect-ratio:1.65;overflow:hidden;background:#eff3e9}
+  .cp-service-photo img {display:block;width:100%;height:100%;object-fit:cover}
+  .cp-service-photo img[src$="foodplan.webp"],.cp-service-photo img[src$="scheda-hgo.webp"] {object-fit:contain}
+  .cp-service-copy {padding:11px 12px 13px}
+  .cp-services p {font-size:.88rem;line-height:1.45;margin-top:5px}
+  @media (max-width:1020px) {
+    .cp-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cp-services {grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media (max-width:760px) {
     .cp-hero {grid-template-columns:1fr}
-    .cp-photo {height:clamp(190px,48vw,285px)}
-    .cp-cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cp-photo {height:clamp(180px,49vw,260px)}
     .cp-page .cp-cta {width:100%}
-    .cp-services {grid-template-columns:1fr;gap:10px}
-    .cp-services li,.cp-services li:first-child {display:grid;grid-template-columns:9px 1fr;column-gap:9px;border-left:0;border-top:1px solid #c0d0bf;padding:10px 0 0}
-    .cp-services li:first-child {border-top:0;padding-top:0}
-    .cp-services li::before {margin:4px 0 0}
-    .cp-services p {grid-column:2;margin-top:3px}
+    .cp-services {grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  @media (max-width:380px) {
-    .cp-card {padding:8px}
-    .cp-card dl div:last-child dd {font-size:1rem}
-    .cp-card dd {font-size:.92rem}
+  @media (max-width:530px) {
+    .cp-cards {grid-template-columns:1fr}
+    .cp-compare .programma-card-intestazione {min-height:0}
+    .cp-compare .programma-card-corpo > p:first-child {min-height:0}
+    .cp-services {grid-template-columns:1fr}
+    .cp-services li {display:grid;grid-template-columns:minmax(90px,31%) minmax(0,1fr)}
+    .cp-service-photo {aspect-ratio:auto;min-height:94px}
   }
 </style>
 </head><body>
@@ -71,38 +93,98 @@
       <h2 id="titolo-prezzi">Confronta i quattro programmi</h2>
       <p>Prezzo di listino e prezzo Cliente Privilegiato Bronze.</p>
       <ul class="cp-cards">
-      <li class="cp-card">
-        <h3>La giusta colazione</h3>
-        <p>Formula 1</p>
-        <dl><div><dt>Listino</dt><dd>62,87 €</dd></div><div><dt>Cliente Bronze</dt><dd>47,06 €</dd></div></dl>
+<li class="programma-card">
+        <header class="programma-card-intestazione">
+          <p>Programma 1</p>
+          <h3>La giusta colazione</h3>
+        </header>
+        <div class="programma-foto"><img src="media/programma-1.webp" width="660" height="660" alt="Confezione Formula 1" loading="lazy" decoding="async"></div>
+        <div class="programma-card-corpo">
+          <p>Una colazione pratica, con gusto a scelta.</p>
+          <div class="programma-inclusi">
+            <h4>Include</h4>
+            <ul><li>Formula 1 · 550 g</li></ul>
+          </div>
+          <p class="programma-porzione"><strong>2,24 €</strong> a porzione</p>
+          <dl class="programma-prezzi">
+            <div><dt>Prezzo di listino</dt><dd>62,87 €</dd></div>
+            <div><dt>Cliente Privilegiato Bronze</dt><dd>47,06 €</dd></div>
+          </dl>
+          <p class="programma-risparmio">Differenza di prezzo 15,81 €</p>
+        </div>
       </li>
-      <li class="cp-card">
-        <h3>Idratante Potenziato</h3>
-        <p>AloeMax e infuso alle erbe</p>
-        <dl><div><dt>Listino</dt><dd>102,04 €</dd></div><div><dt>Cliente Bronze</dt><dd>76,37 €</dd></div></dl>
+<li class="programma-card">
+        <header class="programma-card-intestazione">
+          <p>Programma 2</p>
+          <h3>Idratante Potenziato</h3>
+        </header>
+        <div class="programma-foto"><img src="media/programma-2.webp" width="660" height="660" alt="Confezioni AloeMax e infuso a base di erbe" loading="lazy" decoding="async"></div>
+        <div class="programma-card-corpo">
+          <p>Una routine di bevande con aloe e infuso alle erbe.</p>
+          <div class="programma-inclusi">
+            <h4>Include</h4>
+            <ul><li>AloeMax · 473 ml</li><li>Infuso a base di erbe · 51 g</li></ul>
+          </div>
+          <p class="programma-porzione"><strong>2,50 €</strong> a porzione</p>
+          <dl class="programma-prezzi">
+            <div><dt>Prezzo di listino</dt><dd>102,04 €</dd></div>
+            <div><dt>Cliente Privilegiato Bronze</dt><dd>76,37 €</dd></div>
+          </dl>
+          <p class="programma-risparmio">Differenza di prezzo 25,67 €</p>
+        </div>
       </li>
-      <li class="cp-card">
-        <h3>Risultati Completi</h3>
-        <p>Formula 1, AloeMax e infuso</p>
-        <dl><div><dt>Listino</dt><dd>164,91 €</dd></div><div><dt>Cliente Bronze</dt><dd>123,43 €</dd></div></dl>
+<li class="programma-card">
+        <header class="programma-card-intestazione">
+          <p>Programma 3</p>
+          <h3>Risultati Completi</h3>
+        </header>
+        <div class="programma-foto"><img src="media/programma-3.webp" width="660" height="660" alt="Confezioni Formula 1, AloeMax e infuso a base di erbe" loading="lazy" decoding="async"></div>
+        <div class="programma-card-corpo">
+          <p>Una combinazione per colazione e idratazione quotidiana.</p>
+          <div class="programma-inclusi">
+            <h4>Include</h4>
+            <ul><li>Formula 1 · 550 g (gusto a scelta)</li><li>AloeMax · 473 ml</li><li>Infuso a base di erbe · 51 g</li></ul>
+          </div>
+          <p class="programma-porzione"><strong>4,74 €</strong> a porzione</p>
+          <dl class="programma-prezzi">
+            <div><dt>Prezzo di listino</dt><dd>164,91 €</dd></div>
+            <div><dt>Cliente Privilegiato Bronze</dt><dd>123,43 €</dd></div>
+          </dl>
+          <p class="programma-risparmio">Differenza di prezzo 41,48 €</p>
+        </div>
       </li>
-      <li class="cp-card">
-        <h3>Potenziamento Risultati</h3>
-        <p>Formula 1, AloeMax, infuso e Protein Drink Mix Vegan</p>
-        <dl><div><dt>Listino</dt><dd>235,55 €</dd></div><div><dt>Cliente Bronze</dt><dd>176,31 €</dd></div></dl>
+<li class="programma-card">
+        <header class="programma-card-intestazione">
+          <p>Programma 4</p>
+          <h3>Potenziamento Risultati</h3>
+        </header>
+        <div class="programma-foto programma-foto-gruppo"><div><img src="../assets/programma-approvato-4.webp" width="467" height="695" alt="Confezioni Formula 1, AloeMax, infuso a base di erbe e Protein Drink Mix Vegan" loading="lazy" decoding="async"></div></div>
+        <div class="programma-card-corpo">
+          <p>La combinazione con una fonte proteica aggiuntiva.</p>
+          <div class="programma-inclusi">
+            <h4>Include</h4>
+            <ul><li>Formula 1 · 550 g</li><li>AloeMax · 473 ml</li><li>Infuso a base di erbe · 51 g</li><li>Protein Drink Mix Vegan · 560 g</li></ul>
+          </div>
+          <p class="programma-porzione"><strong>7,38 €</strong> a porzione</p>
+          <dl class="programma-prezzi">
+            <div><dt>Prezzo di listino</dt><dd>235,55 €</dd></div>
+            <div><dt>Cliente Privilegiato Bronze</dt><dd>176,31 €</dd></div>
+          </dl>
+          <p class="programma-risparmio">Differenza di prezzo 59,24 €</p>
+        </div>
       </li>
       </ul>
-      <p class="cp-note">Prezzi indicativi dal listino del 6 novembre 2026. Gli importi non includono il costo di iscrizione, l’eventuale trasporto o altri costi applicabili. Chiedici conferma dei prezzi e delle condizioni prima di iscriverti.</p>
+      <p class="cp-note">Prezzi indicativi dal listino del 6 novembre 2026. Gli importi non includono il costo di iscrizione, l’eventuale trasporto, ingredienti aggiuntivi o altri costi applicabili. Chiedici conferma dei prezzi e delle condizioni prima di iscriverti.</p>
     </section>
     <section class="cp-included" id="servizi-inclusi" aria-labelledby="titolo-servizi">
       <h2 id="titolo-servizi">I servizi inclusi con BE ONE WELLNESS</h2>
       <p>Dall’iscrizione al tuo percorso di benessere, hai un referente a Parma e provincia.</p>
       <ul class="cp-services">
-      <li><h3>Valutazione HGO gratuita</h3><p>Scopri il tuo punto di partenza.</p></li>
-      <li><h3>Scheda personale e app</h3><p>Ritrova le valutazioni e segui i progressi.</p></li>
-      <li><h3>HGO Foodplan</h3><p>Organizza la spesa con menù, ricette e lista della spesa.</p></li>
-      <li><h3>Assistenza personalizzata</h3><p>Hai un referente per prodotti, iscrizione e primo ordine.</p></li>
-      <li><h3>Coaching e community</h3><p>Ricevi supporto e condividi il percorso.</p></li>
+      <li><div class="cp-service-photo"><img src="media/primo-incontro-hgo.webp" width="960" height="640" alt="Una donna sorride mentre annota il suo primo obiettivo insieme alla coach" loading="lazy" decoding="async"></div><div class="cp-service-copy"><h3>Valutazione HGO gratuita</h3><p>Leggiamo insieme le stime della composizione corporea e individuiamo il tuo punto di partenza.</p></div></li>
+      <li><div class="cp-service-photo"><img src="media/scheda-hgo.webp" width="900" height="755" alt="Esempio di scheda con le stime della composizione corporea" loading="lazy" decoding="async"></div><div class="cp-service-copy"><h3>Scheda personale e app</h3><p>Ritrovi i dati della valutazione e puoi seguire i progressi nel tempo.</p></div></li>
+      <li><div class="cp-service-photo"><img src="media/foodplan.webp" width="900" height="900" alt="Schermata dell’app con il menù della settimana" loading="lazy" decoding="async"></div><div class="cp-service-copy"><h3>HGO Foodplan</h3><p>Menù, ricette e lista della spesa per organizzare i pasti della settimana.</p></div></li>
+      <li><div class="cp-service-photo"><img src="media/assistenza.webp" width="720" height="480" alt="Due persone condividono un momento a tavola in cucina" loading="lazy" decoding="async"></div><div class="cp-service-copy"><h3>Assistenza personalizzata</h3><p>Hai un referente per scegliere i prodotti, completare l’iscrizione e fare il primo ordine.</p></div></li>
+      <li><div class="cp-service-photo"><img src="media/community.webp" width="720" height="405" alt="Un gruppo di persone condivide un momento insieme davanti a un frullato" loading="lazy" decoding="async"></div><div class="cp-service-copy"><h3>Coaching e community</h3><p>Hai supporto durante il percorso e puoi confrontarti con il gruppo.</p></div></li>
       </ul>
       <a class="cp-cta" href="https://wa.me/message/TDXECLB6RL7WP1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Richiedi il codice invito su WhatsApp</a>
     </section>
