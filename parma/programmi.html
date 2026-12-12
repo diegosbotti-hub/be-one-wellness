@@ -26,17 +26,20 @@
   .buy-main-photo img {aspect-ratio:1.65;object-position:center 55%}
   .buy-gallery img {aspect-ratio:1.45;object-position:center 55%}
   .buy-page .buy-inline-link {display:inline-block;margin-top:13px;color:var(--buy-green);font-size:.97rem;font-weight:800;text-decoration:underline;text-underline-offset:4px}
-  .buy-skin {margin-top:clamp(22px,3.8vw,42px);padding:clamp(18px,3.2vw,38px);background:#173a30;color:#fffdf6;border-radius:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
-  .buy-skin:has(.buy-skin-media:not([hidden])) {grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr)}
+  .buy-skin {margin-top:clamp(22px,3.8vw,42px);padding:clamp(18px,3.2vw,38px);background:#173a30;color:#fffdf6;border-radius:16px;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.4fr);gap:clamp(16px,2.4vw,32px);align-items:center}
   .buy-skin-copy p:not(.buy-eyebrow) {color:#ebf1e7;max-width:64ch;margin-top:10px}
   .buy-skin .buy-eyebrow {color:#dcebbf}
   .buy-skin .buy-button-light {background:#e3efc8;color:var(--buy-ink)}
   .buy-skin .buy-button-light:hover {background:#f0f7df}
-  .buy-skin-media:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .buy-skin-brand {display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .buy-skin-brand img {display:block;width:52px;height:52px;object-fit:contain;background:#fffdf6;padding:7px;border-radius:50%}
+  .buy-skin-brand .buy-eyebrow {margin:0}
+  .buy-skin-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .buy-skin-media figcaption {color:#ebf1e7;font-size:.82rem;line-height:1.3;margin-top:8px}
   .buy-skin-media figure {margin:0}
-  .buy-skin-media img {aspect-ratio:1.3}
+  .buy-skin-media img {aspect-ratio:1.42;object-position:center}
   @media(max-width:760px) {
-    .buy-local,.buy-club,.buy-skin:has(.buy-skin-media:not([hidden])) {grid-template-columns:1fr}
+    .buy-local,.buy-club,.buy-skin {grid-template-columns:1fr}
     .buy-choices,.buy-gallery {gap:9px}
     .buy-main-photo img {aspect-ratio:1.5}
   }
@@ -79,14 +82,23 @@
 
     <section class="buy-skin" id="skin-experience" aria-labelledby="titolo-skin">
       <div class="buy-skin-copy">
-        <p class="buy-eyebrow">Skin Experience a Parma</p>
+        <div class="buy-skin-brand">
+          <img src="media/hl-skin-logo.webp" alt="Herbalife Skincare" width="256" height="256" loading="lazy" decoding="async">
+          <p class="buy-eyebrow">Skin Experience a Parma</p>
+        </div>
         <h2 id="titolo-skin">Prova HL/Skin Made in Korea</h2>
         <p>Prova le texture di detergente, siero e crema e scopri come usarli nella tua routine viso. Ti aspetto al club di Parma, su appuntamento.</p>
         <a class="buy-button buy-button-light" href="https://wa.me/393476262757?text=Ciao%20Diegos%2C%20vorrei%20prenotare%20la%20Skin%20Experience%20a%20Parma.%20Quali%20appuntamenti%20sono%20disponibili%3F">Prenota la Skin Experience</a>
       </div>
-      <div class="buy-skin-media" hidden>
-        <figure data-foto="prodotti-hl-skin"></figure>
-        <figure data-foto="skin-experience"></figure>
+      <div class="buy-skin-media">
+        <figure>
+          <img src="media/hl-skin-prodotti.webp" alt="Confezioni della linea HL/Skin Made in Korea, con detergente, siero e creme" width="980" height="674" loading="lazy" decoding="async">
+          <figcaption>La linea HL/Skin</figcaption>
+        </figure>
+        <figure>
+          <img src="media/hl-skin-routine-viso.webp" alt="Una donna applica il detergente sul viso con le mani" width="770" height="550" loading="lazy" decoding="async">
+          <figcaption>Un gesto della routine viso</figcaption>
+        </figure>
       </div>
     </section>
 
