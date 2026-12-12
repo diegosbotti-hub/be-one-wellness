@@ -110,8 +110,8 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
 #risultati .esperienze-head {display:flex;align-items:end;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;}
 #risultati .esperienze-head p {color:#4b6257;margin-top:.4rem;}
 #risultati .esperienze-rail {grid-auto-columns:clamp(14.5rem,25vw,19rem);gap:.65rem;}
-#risultati .esperienza-card {align-self:start;padding:.4rem;}
-#risultati .esperienza-card a {display:block;border-radius:9px;overflow:hidden;}
+#risultati .esperienza-card {display:grid;place-items:center;padding:.4rem;}
+#risultati .esperienza-card a {display:block;width:100%;border-radius:9px;overflow:hidden;}
 #risultati .esperienza-card img {display:block;width:100%;height:auto;}
 @media (max-width:540px) {
   #risultati .esperienze-rail {grid-auto-columns:min(78vw,18rem);}
@@ -351,7 +351,31 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
         </div>
       </div>
       <div class="rail esperienze-rail" id="esperienze-foto" tabindex="0" role="region" aria-labelledby="esperienze-title">
-        <!-- Schermate delle testimonianze approvate per la pubblicazione. -->
+        <article class="risultati-card esperienza-card">
+          <a href="gallery/esperienze/snack.webp" target="_blank" rel="noopener">
+            <img src="gallery/esperienze/snack.webp" width="489" height="42" loading="lazy" decoding="async" alt="Apprezzamento per il gusto degli snack Herbalife."/>
+          </a>
+        </article>
+        <article class="risultati-card esperienza-card">
+          <a href="gallery/esperienze/compagnia.webp" target="_blank" rel="noopener">
+            <img src="gallery/esperienze/compagnia.webp" width="657" height="183" loading="lazy" decoding="async" alt="Commento sul piacere di condividere l’esperienza in compagnia."/>
+          </a>
+        </article>
+        <article class="risultati-card esperienza-card">
+          <a href="gallery/esperienze/condivisione.webp" target="_blank" rel="noopener">
+            <img src="gallery/esperienze/condivisione.webp" width="965" height="98" loading="lazy" decoding="async" alt="Commento sul confronto nel gruppo e sull’impegno quotidiano."/>
+          </a>
+        </article>
+        <article class="risultati-card esperienza-card">
+          <a href="gallery/esperienze/idee-per-i-pasti.webp" target="_blank" rel="noopener">
+            <img src="gallery/esperienze/idee-per-i-pasti.webp" width="671" height="349" loading="lazy" decoding="async" alt="Commento sul sostegno reciproco e sullo scambio di idee per pasti bilanciati."/>
+          </a>
+        </article>
+        <article class="risultati-card esperienza-card">
+          <a href="gallery/esperienze/attivita-fisica.webp" target="_blank" rel="noopener">
+            <img src="gallery/esperienze/attivita-fisica.webp" width="662" height="126" loading="lazy" decoding="async" alt="Una partecipante racconta di aver ripreso l’attività fisica."/>
+          </a>
+        </article>
       </div>
     </section>
   </div>
