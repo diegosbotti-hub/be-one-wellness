@@ -106,6 +106,16 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
 #risultati .gallery-disclaimer {grid-area:note;padding:11px 15px;border:1px solid #d6e1d7;border-radius:12px;background:#f7faf4;color:#415a4d;font-size:.8125rem;line-height:1.45;}
 #risultati .gallery-disclaimer p {margin:0;}
 #risultati .gallery-disclaimer p + p {margin-top:6px;padding-top:5px;border-top:1px solid #dce5da;color:#234737;}
+#risultati .esperienze {margin-top:clamp(18px,2.4vw,32px);}
+#risultati .esperienze-head {display:flex;align-items:end;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;}
+#risultati .esperienze-head p {color:#4b6257;margin-top:.4rem;}
+#risultati .esperienze-rail {grid-auto-columns:clamp(14.5rem,25vw,19rem);gap:.65rem;}
+#risultati .esperienza-card {align-self:start;padding:.4rem;}
+#risultati .esperienza-card a {display:block;border-radius:9px;overflow:hidden;}
+#risultati .esperienza-card img {display:block;width:100%;height:auto;}
+@media (max-width:540px) {
+  #risultati .esperienze-rail {grid-auto-columns:min(78vw,18rem);}
+}
 #risultati .coppia-foto {display:flex;align-items:center;gap:4px;width:min(100%,calc(var(--altezza-foto) * var(--larghezza-coppia) + 4px));}
 #risultati .area-foto {display:block;min-width:0;flex:var(--proporzione) 1 0;aspect-ratio:var(--proporzione);background-image:var(--foto-originale);background-repeat:no-repeat;}
 @font-face {
@@ -329,6 +339,21 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
         <figure class="original"><img src="gallery/foto-10.jpg" width="497" height="497" loading="lazy" decoding="async" alt="Confronto fotografico 10"></figure>
       </article>
     </div>
+    <section class="esperienze" id="esperienze" aria-labelledby="esperienze-title" hidden>
+      <div class="esperienze-head">
+        <div>
+          <h2 id="esperienze-title">Le esperienze di chi ha iniziato</h2>
+          <p>Storie personali, risultati diversi.</p>
+        </div>
+        <div class="controls">
+          <button type="button" id="esperienze-indietro" aria-label="Scorri indietro nelle testimonianze" aria-controls="esperienze-foto">←</button>
+          <button type="button" id="esperienze-avanti" aria-label="Scorri avanti nelle testimonianze" aria-controls="esperienze-foto">→</button>
+        </div>
+      </div>
+      <div class="rail esperienze-rail" id="esperienze-foto" tabindex="0" role="region" aria-labelledby="esperienze-title">
+        <!-- Schermate delle testimonianze approvate per la pubblicazione. -->
+      </div>
+    </section>
   </div>
 </section>
 <section class="section" id="programmi" aria-labelledby="titolo-programmi">
