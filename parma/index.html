@@ -90,9 +90,12 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
   .parma-home #soluzione .percorso-feature .btn {grid-column:1/-1;}
 }
 #risultati.section {padding:clamp(35px,4vw,54px) 0;background:#eef4eb;}
-#risultati .gallery-head {display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.15rem;}
-#risultati #gallery-title {font-size:clamp(1.7rem,3.3vw,3rem);}
-#risultati .gallery-head p {color:#4b6257;margin-top:.4rem;}
+#risultati .gallery-head {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.3rem .75rem;margin-bottom:1.15rem;container-type:inline-size;}
+#risultati #gallery-title {grid-column:1/-1;margin:0;font-size:clamp(1.7rem,3.3cqi,3rem);}
+#risultati .gallery-head p {color:#4b6257;margin:0;}
+@media (min-width:821px) {
+  #risultati #gallery-title {white-space:nowrap;}
+}
 #risultati .controls {display:flex;gap:.45rem;flex-shrink:0;}
 #risultati .controls button {display:grid;place-items:center;width:2.9rem;height:2.9rem;border:1px solid #aebfb2;border-radius:50%;background:#fffdf8;color:#19382c;font-size:1.4rem;cursor:pointer;}
 #risultati .controls button:disabled {opacity:.45;cursor:default;}
@@ -292,10 +295,8 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
 <section class="section section-tinted" id="risultati" aria-labelledby="gallery-title">
   <div class="container">
     <div class="gallery-head">
-      <div>
-        <h2 id="gallery-title">Risultati reali ed esperienze di chi ha iniziato il nostro programma</h2>
-        <p>Scorri lateralmente per vedere le foto prima e dopo.</p>
-      </div>
+      <h2 id="gallery-title">Risultati reali ed esperienze di chi ha iniziato il nostro programma</h2>
+      <p>Scorri lateralmente per vedere le foto prima e dopo.</p>
       <div class="controls">
         <button type="button" id="risultati-indietro" aria-label="Scorri indietro" aria-controls="risultati-foto">←</button>
         <button type="button" id="risultati-avanti" aria-label="Scorri avanti" aria-controls="risultati-foto">→</button>
