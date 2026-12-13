@@ -14,9 +14,14 @@
       next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
     }
     function step(direction) {
-      const distance = firstCard.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap);
+      const current = rail.scrollLeft;
+      const start = firstCard.offsetLeft;
+      const positions = Array.from(rail.children, card => card.offsetLeft - start);
+      const target = direction > 0
+        ? positions.find(position => position > current + 2) ?? rail.scrollWidth - rail.clientWidth
+        : positions.findLast(position => position < current - 2) ?? 0;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      rail.scrollBy({left: direction * distance, behavior: reducedMotion ? 'auto' : 'smooth'});
+      rail.scrollTo({left: target, behavior: reducedMotion ? 'auto' : 'smooth'});
     }
     previous.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));

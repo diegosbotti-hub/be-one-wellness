@@ -103,8 +103,11 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
 #risultati :focus-visible {outline:3px solid #237052;outline-offset:3px;}
 #risultati .rail {display:grid;grid-auto-flow:column;grid-auto-columns:clamp(17rem,31vw,23rem);gap:1rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:.25rem .25rem .75rem;scrollbar-color:#769485 #e0eae0;}
 #risultati .risultati-card {scroll-snap-align:start;border:1px solid #d6e1d7;border-radius:16px;padding:.65rem;background:#fffdf8;}
-#risultati .original {--altezza-foto:clamp(13rem,23vw,21rem);height:var(--altezza-foto);margin:0;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#f4f4ed;}
-#risultati .original img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;}
+#risultati #risultati-foto.rail {--altezza-foto:clamp(15rem,26vw,21rem);grid-auto-columns:max-content;align-items:start;gap:.8rem;}
+#risultati .foto-card {box-sizing:border-box;width:min(calc(var(--altezza-foto) * var(--rapporto) + .8rem),83vw,30rem);padding:.35rem;}
+#risultati .original {margin:0;overflow:hidden;border-radius:10px;}
+#risultati .original a {display:block;}
+#risultati .original img {display:block;width:100%;height:auto;}
 #risultati .gallery-disclaimer {margin-top:12px;padding:11px 15px;border:1px solid #d6e1d7;border-radius:12px;background:#f7faf4;color:#415a4d;font-size:.8125rem;line-height:1.45;}
 #risultati .gallery-disclaimer p {margin:0;}
 #risultati .gallery-disclaimer strong {color:#234737;}
@@ -119,8 +122,6 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
   #risultati .esperienze {grid-template-columns:minmax(0,1fr);grid-template-areas:"rail" "controls";gap:.25rem;}
   #risultati .esperienze-rail {grid-auto-columns:min(78vw,18rem);}
 }
-#risultati .coppia-foto {display:flex;align-items:center;gap:4px;width:min(100%,calc(var(--altezza-foto) * var(--larghezza-coppia) + 4px));}
-#risultati .area-foto {display:block;min-width:0;flex:var(--proporzione) 1 0;aspect-ratio:var(--proporzione);background-image:var(--foto-originale);background-repeat:no-repeat;}
 @font-face {
   font-family:"HGO Editoriale";font-style:normal;font-weight:700;font-display:swap;
   src:url(data:font/woff;base64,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) format("woff");
@@ -303,56 +304,432 @@ body.parma-home {--ink:#172e26;--green:#1d603f;--muted:#4f6359;--line:#dce7dc;ba
       </div>
     </div>
     <div class="rail" id="risultati-foto" tabindex="0" role="region" aria-label="Galleria orizzontale, Foto dei risultati" aria-describedby="nota-risultati">
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-01.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Confronto fotografico 1"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-01.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-01.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 1"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-02.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Confronto fotografico 2"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-02.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-02.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 2"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-03.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Confronto fotografico 3"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-03.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-03.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 3"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-04.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Confronto fotografico 4"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-04.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-04.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 4"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-05.jpg" width="998" height="826" loading="lazy" decoding="async" alt="Confronto fotografico 5"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.39191">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-05.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-05.webp" width="998" height="717" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 5"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-06.jpg" width="960" height="1280" loading="lazy" decoding="async" alt="Confronto fotografico 6"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:0.75000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-06.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-06.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 6"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original original-ritaglio" style="--larghezza-coppia:0.800189;--foto-originale:url(gallery/foto-07.jpg)"><div class="coppia-foto"><span class="area-foto" role="img" aria-label="Foto a sinistra del confronto 7" style="--proporzione:0.493371;background-size:207.293666% 102.556818%;background-position:2.146691% 40.740741%;"></span><span class="area-foto" role="img" aria-label="Foto a destra del confronto 7" style="--proporzione:0.306818;background-size:333.333333% 102.556818%;background-position:85.317460% 40.740741%;"></span></div></figure>
+      <article class="risultati-card foto-card" style="--rapporto:0.80500">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-07.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-07.webp" width="805" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 7"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original original-ritaglio" style="--larghezza-coppia:1.193416;--foto-originale:url(gallery/foto-08.jpg)"><div class="coppia-foto"><span class="area-foto" role="img" aria-label="Foto a sinistra del confronto 8" style="--proporzione:0.588477;background-size:223.776224% 175.582990%;background-position:6.026365% 48.638838%;"></span><span class="area-foto" role="img" aria-label="Foto a destra del confronto 8" style="--proporzione:0.604938;background-size:217.687075% 175.582990%;background-position:92.870906% 48.638838%;"></span></div></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.19890">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-08.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-08.webp" width="874" height="729" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 8"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-09.jpg" width="1280" height="1280" loading="lazy" decoding="async" alt="Confronto fotografico 9"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-09.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-09.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 9"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-10.jpg" width="497" height="497" loading="lazy" decoding="async" alt="Confronto fotografico 10"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-10.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-10.webp" width="497" height="497" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 10"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-11.webp" width="905" height="1200" loading="lazy" decoding="async" alt="Confronto fotografico 11"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:0.75400">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-11.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-11.webp" width="754" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 11"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-12.webp" width="1200" height="740" loading="lazy" decoding="async" alt="Confronto fotografico 12"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.62338">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-12.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-12.webp" width="1000" height="616" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 12"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-13.webp" width="1024" height="776" loading="lazy" decoding="async" alt="Confronto fotografico 13"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.31926">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-13.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-13.webp" width="1000" height="758" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 13"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-14.webp" width="675" height="1200" loading="lazy" decoding="async" alt="Confronto fotografico 14"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:0.56200">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-14.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-14.webp" width="562" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 14"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-15.webp" width="1080" height="716" loading="lazy" decoding="async" alt="Confronto fotografico 15"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:1.50830">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-15.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-15.webp" width="1000" height="663" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 15"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-16.webp" width="761" height="1200" loading="lazy" decoding="async" alt="Confronto fotografico 16"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:0.67100">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-16.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-16.webp" width="671" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 16"/>
+          </a>
+        </figure>
       </article>
-      <article class="risultati-card">
-        <figure class="original"><img src="gallery/foto-17.webp" width="540" height="960" loading="lazy" decoding="async" alt="Confronto fotografico 17"></figure>
+      <article class="risultati-card foto-card" style="--rapporto:0.56250">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-17.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-17.webp" width="540" height="960" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 17"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:2.62467">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-18.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-18.webp" width="1000" height="381" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 18"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.85500">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-19.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-19.webp" width="855" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 19"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.56200">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-20.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-20.webp" width="562" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 20"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.92100">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-21.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-21.webp" width="921" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 21"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.01729">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-22.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-22.webp" width="1000" height="983" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 22"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.01729">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-23.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-23.webp" width="1000" height="983" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 23"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-24.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-24.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 24"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-25.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-25.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 25"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-26.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-26.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 26"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.91600">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-27.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-27.webp" width="916" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 27"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-28.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-28.webp" width="850" height="850" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 28"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.56200">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-29.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-29.webp" width="562" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 29"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-30.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-30.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 30"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-31.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-31.webp" width="850" height="850" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 31"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.56200">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-32.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-32.webp" width="562" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 32"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00503">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-33.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-33.webp" width="1000" height="995" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 33"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-34.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-34.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 34"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-35.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-35.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 35"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-36.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-36.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 36"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.38889">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-37.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-37.webp" width="1000" height="720" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 37"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-38.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-38.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 38"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-39.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-39.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 39"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-40.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-40.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 40"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.56200">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-41.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-41.webp" width="562" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 41"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.56200">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-42.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-42.webp" width="562" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 42"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.42653">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-43.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-43.webp" width="1000" height="701" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 43"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-44.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-44.webp" width="850" height="850" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 44"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-45.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-45.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 45"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-46.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-46.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 46"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-47.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-47.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 47"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-48.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-48.webp" width="850" height="850" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 48"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.94100">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-49.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-49.webp" width="941" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 49"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:0.43800">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-50.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-50.webp" width="438" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 50"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.33333">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-51.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-51.webp" width="960" height="720" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 51"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-52.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-52.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 52"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-53.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-53.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 53"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-54.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-54.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 54"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-55.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-55.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 55"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-56.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-56.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 56"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-57.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-57.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 57"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-58.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-58.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 58"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-59.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-59.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 59"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-60.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-60.webp" width="960" height="960" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 60"/>
+          </a>
+        </figure>
+      </article>
+      <article class="risultati-card foto-card" style="--rapporto:1.00000">
+        <figure class="original">
+          <a href="gallery/confronti/confronto-61.webp" target="_blank" rel="noopener">
+            <img src="gallery/confronti/confronto-61.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Confronto fotografico prima e dopo 61"/>
+          </a>
+        </figure>
       </article>
     </div>
     <section class="esperienze" id="esperienze" aria-label="Esperienze dei partecipanti" hidden>
