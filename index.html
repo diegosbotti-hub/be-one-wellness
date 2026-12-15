@@ -62,7 +62,7 @@
     .actions {margin-top:27px;font-size:16px}
     img,iframe {display:block;width:100%;height:auto;border-radius:20px}
     .hero img {border-radius:48% 48% 24px 24px / 36% 36% 24px 24px}
-    figure {margin:0}
+    figure {margin:0;min-width:0}
     .hero figure {position:relative;max-width:465px;margin:auto}
     .example {position:absolute;bottom:0;left:-4%;background:#fffaf0;color:#16382b;padding:15px 21px;border-radius:16px;box-shadow:0 8px 26px #162c2026;transform:translateY(25%);font-size:15px}
     .example strong {display:block;font-size:20px}
@@ -130,6 +130,8 @@
     }
     @media(max-width:370px){.links a[href="#ordini"]{display:none}}
   </style>
+  <link rel="stylesheet" href="assets/consent.css">
+  <script defer src="assets/consent.js"></script>
 </head>
 <body>
 <header>
@@ -266,7 +268,13 @@
         <a href="parma/">Scopri il percorso a Parma</a>
       </div>
       <figure>
-        <iframe width="560" height="315" loading="lazy" src="https://www.youtube.com/embed/fyN9wLT_xPg" title="Herbalife Nutrition – Diventa il capo di te stesso" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div data-be-video="fyN9wLT_xPg" data-title="Herbalife Nutrition – Diventa il capo di te stesso">
+          <div class="be-placeholder">
+            <strong>La mia esperienza in Herbalife</strong>
+            <span>Per vedere il video qui, autorizza YouTube nelle preferenze.</span>
+            <a href="privacy.html#cookie" data-be-settings>Preferenze video</a>
+          </div>
+        </div>
         <figcaption><a href="https://www.youtube.com/watch?v=fyN9wLT_xPg">La mia esperienza sul canale Herbalife</a></figcaption>
       </figure>
     </div>
@@ -297,7 +305,8 @@
 <footer><div class="wrap">
   <p>BE ONE wellness · Diegos Botti · Distributore indipendente Herbalife</p>
   <p>Via Frazione Parola 11, 43012 · P. IVA 02836570347</p>
-  <p><a href="mailto:diegosbotti@gmail.com">diegosbotti@gmail.com</a> · <a href="privacy.html">Informativa privacy</a></p>
+  <p><a href="mailto:diegosbotti@gmail.com">diegosbotti@gmail.com</a> · <a href="privacy.html">Privacy e cookie</a></p>
+<div class="be-manage"><a href="privacy.html#cookie" data-be-settings>Gestisci cookie</a><span data-be-state></span></div>
   <p>Le valutazioni di benessere non sostituiscono le prestazioni mediche.</p>
 </div></footer>
 <script>

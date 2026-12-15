@@ -1,0 +1,93 @@
+/* BE ONE wellness · privacy controls and a local-only video placeholder */
+html {scroll-padding-bottom:var(--be-space, 0px)}
+body {padding-bottom:var(--be-space, 0px)}
+#be-privacy, #be-dialog, .be-placeholder {font:15px/1.45 Arial,sans-serif;color:#153a2e}
+#be-privacy [hidden], .be-placeholder[hidden] {display:none!important}
+#be-privacy :is(p,strong,button,a) {letter-spacing:normal}
+#be-privacy p {margin:4px 0 0;font:inherit;color:inherit}
+#be-privacy strong {display:block;font:700 19px/1.2 Georgia,serif}
+#be-privacy a, .be-manage a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+#be-privacy button, .be-placeholder a {
+  font:700 14px/1.2 Arial,sans-serif;color:#fff;background:#154732;border:1px solid #154732;
+  padding:11px 14px;min-height:44px;border-radius:28px;cursor:pointer;white-space:nowrap
+}
+#be-privacy button:hover, .be-placeholder a:hover {background:#256348}
+#be-privacy :focus-visible, .be-placeholder a:focus-visible, .be-manage a:focus-visible {
+  outline:3px solid #be711a;outline-offset:3px
+}
+#be-banner, #be-dialog, #be-notice:not(:empty) {
+  border:1px solid #ceded3;background:#fffef8;border-radius:21px;
+  box-shadow:0 6px 40px #0e312934;box-sizing:border-box
+}
+#be-banner {
+  display:flex;gap:24px;align-items:center;position:fixed;inset:auto 0 12px;z-index:101;
+  margin:auto;width:min(1140px,calc(100% - 32px));padding:20px 52px 20px 24px;
+  max-height:72vh;max-height:72dvh;overflow:auto;font-size:14px
+}
+#be-privacy .be-x {
+  display:grid;place-items:center;position:absolute;top:3px;right:3px;
+  width:44px;height:44px;padding:0;border:0;background:transparent;color:#143d2f;font:26px/1 Arial,sans-serif
+}
+#be-privacy .be-x:hover {background:#e5efde}
+#be-privacy .be-buttons {display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:8px;flex-shrink:0}
+#be-privacy [data-action="settings"], #be-privacy [data-action="save"] {background:transparent;color:#154732}
+#be-privacy [data-action="settings"]:hover, #be-privacy [data-action="save"]:hover {background:#e5efde}
+#be-dialog {padding:26px;width:min(520px,calc(100% - 22px));max-height:90vh;max-height:90dvh;overflow:auto}
+#be-dialog::backdrop {background:#061f18a6}
+#be-dialog #be-title {font-size:24px;margin:0 20px 10px 0}
+#be-dialog .be-option {border-top:1px solid #cddacd;margin:16px 0;padding-top:14px}
+#be-dialog .be-option label {display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+#be-dialog input {margin:0;width:22px;height:22px;accent-color:#154732}
+#be-dialog #be-status {margin-bottom:6px;color:#355746;font-size:14px}
+#be-dialog .be-buttons {margin-top:20px}
+#be-privacy #be-notice:not(:empty) {position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;z-index:103;padding:12px 20px;pointer-events:none}
+#be-privacy:has(#be-banner:not([hidden])) ~ .whats-shortcut {bottom:var(--be-space)}
+@media(max-width:850px) {.mobile-total:not([hidden]) {bottom:calc(10px + var(--be-space,0px))}}
+.be-manage {display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font:14px/1.5 Arial,sans-serif;padding:9px 0}
+.be-manage a {font-weight:700;display:inline-block;padding:6px 0}
+.be-manage [data-be-state] {font-size:13px}
+.be-placeholder {
+  width:100%;aspect-ratio:16/9;min-height:195px;padding:18px;border:1px solid #bdd4ba;border-radius:20px;
+  background:radial-gradient(ellipse at 90% 15%,#f7f9dc,transparent 58%),linear-gradient(145deg,#d9ebcb,#f4f9ee);
+  text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px
+}
+.be-placeholder strong {max-width:100%;font:700 22px/1.12 Georgia,serif;color:#153a2e}
+.be-placeholder span {max-width:min(100%,37ch);font:15px/1.4 Arial,sans-serif;color:#204433}
+.be-placeholder a {display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.be-placeholder a::before {content:"";border-left:10px solid white;border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media (max-width:940px) {
+  #be-banner {display:block;width:min(620px,calc(100% - 20px));padding:18px 20px}
+  #be-banner strong {padding-right:36px}
+  #be-banner .be-buttons {margin-top:14px}
+}
+@media (max-width:540px) {
+  #be-banner {inset:auto 0 0;width:100%;border-radius:18px 18px 0 0;padding:16px 14px calc(13px + env(safe-area-inset-bottom));line-height:1.35}
+  #be-dialog {padding:20px 16px}
+  #be-privacy .be-buttons {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #be-privacy .be-buttons button {padding:9px 4px;white-space:normal}
+  #be-privacy .be-buttons :is([data-action="settings"],[data-action="save"]) {grid-column:1/-1;grid-row:2}
+  #be-banner .be-buttons {margin-top:10px}
+  #be-banner .be-buttons button {min-height:40px}
+}
+@media (min-width:365px) and (max-width:540px) {
+  #be-privacy #be-banner .be-buttons {grid-template-columns:repeat(3,1fr);gap:6px}
+  #be-privacy #be-banner .be-buttons button {font-size:13px;white-space:nowrap;padding-inline:5px;min-height:44px;grid-column:auto;grid-row:auto}
+}
+@media (max-height:480px) {#be-banner {max-height:58dvh}}
+/* Keep the primary action visible on short phone screens. */
+@media (max-width:540px) and (max-height:740px) {
+  #be-banner {font-size:13px;padding:12px 10px calc(10px + env(safe-area-inset-bottom))}
+  #be-banner .be-buttons {margin-top:7px}
+  #be-privacy #be-banner .be-buttons {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #be-privacy #be-banner .be-buttons button {font-size:13px;padding-inline:1px;grid-column:auto;grid-row:auto}
+  #be-privacy:has(#be-banner:not([hidden])) ~ .whats-shortcut {bottom:auto;top:16px;right:74px;z-index:21}
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero {padding-top:14px}
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero .lead {font-size:16px;line-height:1.35;margin:10px 0}
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero .actions {margin-top:14px;gap:8px}
+}
+@media (max-width:540px) and (max-height:625px) {
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero h1 {font-size:31px}
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero .eyebrow {font-size:11px;margin-bottom:8px}
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero .lede {font-size:16px;line-height:1.35;margin:10px 0}
+  #be-privacy:has(#be-banner:not([hidden])) ~ main .hero .actions .button {padding-block:11px}
+}
